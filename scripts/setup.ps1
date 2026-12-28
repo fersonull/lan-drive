@@ -367,7 +367,7 @@ Write-Host "  OK: Desktop shortcut created at $desktopLnk" -ForegroundColor Gree
 # Install global `lan-drive` command shim into %LOCALAPPDATA%\lan-drive\bin and add to User PATH
 $cliBinDir = Join-Path $env:LOCALAPPDATA 'lan-drive\bin'
 New-Item -ItemType Directory -Path $cliBinDir -Force | Out-Null
-$cliCmd = "@echo off`r`nnode `"$ProjectRoot\src\cli.ts`" %*`r`n"
+$cliCmd = "@echo off`r`nnode `"$ProjectRoot\src\cli.ts`" %* & exit /b %ERRORLEVEL%`r`n"
 Set-Content -Path (Join-Path $cliBinDir 'lan-drive.cmd') -Value $cliCmd -Encoding ASCII
 $userPath = [System.Environment]::GetEnvironmentVariable('Path', 'User')
 if ($userPath -notlike "*$cliBinDir*") {

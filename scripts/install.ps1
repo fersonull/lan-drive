@@ -1,8 +1,6 @@
-﻿# LAN Drive — Remote One-Liner Installer for Windows
-# Run from any PowerShell window on a new or existing Windows laptop:
-#   irm https://raw.githubusercontent.com/fersonull/lan-drive/main/scripts/install.ps1 | iex
-
 & {
+    # LAN Drive - Remote One-Liner Installer for Windows
+    # Run: irm https://raw.githubusercontent.com/fersonull/lan-drive/main/scripts/install.ps1 | iex
     $ErrorActionPreference = 'Stop'
     $RepoUrl = if ($env:LAN_DRIVE_REPO) { $env:LAN_DRIVE_REPO } else { 'https://github.com/fersonull/lan-drive.git' }
     $ZipUrl  = if ($env:LAN_DRIVE_ZIP)  { $env:LAN_DRIVE_ZIP }  else { 'https://github.com/fersonull/lan-drive/archive/refs/heads/main.zip' }
